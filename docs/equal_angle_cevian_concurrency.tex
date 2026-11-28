@@ -19,7 +19,7 @@
 \title{Interior Triple Concurrencies of Equal-Angle\texorpdfstring{\\}{ }Cevians in an Equilateral Triangle\\[0.65ex]
   \large\itshape An Exact Enumeration and a Proof of OEIS A387471}
 \author{Constantinos Kourouzides}
-\date{}
+\date{Version 1.0 --- November 28, 2026}
 
 \begin{document}
 \maketitle
@@ -61,7 +61,8 @@ For every positive integer \(m\),
 \begin{corollary}\label{cor:oeis}
 For \(n\geq1\), the term \(a(n)=d(2n-1)\) of A387471 is
 \[
-  a(n)=\begin{cases}6n-5,&5\nmid n,\\6n+7,&5\mid n.\end{cases}
+  a(n)=6n-5+12\,\mathbf{1}_{5\mid n}
+  =\begin{cases}6n-5,&5\nmid n,\\6n+7,&5\mid n.\end{cases}
 \]
 \end{corollary}
 
@@ -575,21 +576,22 @@ establishes even-parameter vanishing through the classification.
 
 \section*{Acknowledgments}
 
+The author thanks Alexandros Pantelides for discussions.
 ChatGPT and OpenAI Codex assisted with developing and checking the
 argument and with preparing the manuscript, figures, and computational
 audit.
 
 \begin{thebibliography}{9}
 \bibitem{trigceva}
-A. Bogomolny, \href{https://www.cut-the-knot.org/triangle/TrigCeva.shtml}%
-{\emph{Trigonometric Form of Ceva's Theorem}}, Cut-the-Knot.
+A. Bogomolny, \emph{Trigonometric Form of Ceva's Theorem}, Cut-the-Knot.
+\newline\url{https://www.cut-the-knot.org/triangle/TrigCeva.shtml}.
 
 \bibitem{conwayjones}
 J. H. Conway and A. J. Jones, \emph{Trigonometric diophantine equations
 (On vanishing sums of roots of unity)}, Acta Arith. \textbf{30} (1976),
 no.~3, 229--240.
 \href{https://doi.org/10.4064/aa-30-3-229-240}{doi:10.4064/aa-30-3-229-240}.
-\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3033.pdf}{Digitized original}.
+\newline\url{https://mathweb.ucsd.edu/~tgrubb/trig_dio.pdf}.
 
 \bibitem{repo}
 C. Kourouzides, \emph{Equal-angle cevian concurrency}, source code and data,

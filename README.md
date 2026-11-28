@@ -37,27 +37,58 @@ python dangle_equal_angle_200.py --no-table --oeis-line
 python dangle_equal_angle_200.py --list-triples 39
 ```
 
-## Historical data file
+## Sequence data
 
-The existing `bfile.txt` has rows `m d(m)` for `m = 1, ..., 200`,
-including the even parameters. The scripts use the variable name `n`
-for this same cevian count. To regenerate the file:
+- [bfile.txt](bfile.txt) is the historical data for the full sequence.
+  Its rows are `m d(m)` for `m = 1, ..., 200`, including the even
+  parameters. The legacy script calls this parameter `n`, including
+  in its `--oeis-line` output.
+- [b387471.txt](b387471.txt) is the OEIS A387471 b-file. Its rows are
+  `n a(n)` for `n = 1, ..., 200`, with `a(n) = d(2n - 1)`. The first
+  rows are `1 1`, `2 7`, `3 13`, `4 19`, and `5 37`.
+
+To regenerate the historical `bfile.txt` in a shell with `awk`:
 
 ```sh
 python dangle_equal_angle_200.py --no-table --max-n 200 --csv \
 | awk -F, '{print $1 " " $2}' > bfile.txt
 ```
 
-## Exact computational verification
+## Computational verification
 
-Install SymPy and run the verifier from the repository root. It compares
-complete sets of ordered triples using integer remainders modulo the
-cyclotomic polynomial. The default range is `1 <= m <= 30`.
+The exact verifier requires Python 3.9 or later and SymPy. The commands
+below use SymPy 1.14.0, tested with Python 3.13.3. Run them from the
+repository root. The verifier compares complete sets of ordered triples
+using integer remainders modulo a cyclotomic polynomial. The default range
+is `1 <= m <= 30`; `--max-m 60` checks the range reported in the note.
 
 ```sh
-python -m pip install sympy
+python -m pip install sympy==1.14.0
 python verification/verify_concurrencies_exact.py --max-m 60
+```
+
+A successful run exits with status 0 and prints an `exact match` line
+for each `m`. Selected lines from the output are:
+
+```text
+m=1: 1 triples, 0 exceptional (exact match)
+m=9: 37 triples, 12 exceptional (exact match)
+  Exceptional families: [(1, 7, 8), (2, 3, 9)]
+m=19: 67 triples, 12 exceptional (exact match)
+  Exceptional families: [(2, 14, 16), (4, 6, 18)]
+m=60: 0 triples, 0 exceptional (exact match)
+```
+
+The existing floating-point count test uses only Python's standard library.
+
+```sh
 python test_rule.py
+```
+
+Expected final line:
+
+```text
+OK: d_angle_fast(n) == a_rule(n) for n=1..200
 ```
 
 ## Files

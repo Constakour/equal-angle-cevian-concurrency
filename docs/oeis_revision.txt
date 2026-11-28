@@ -1,5 +1,7 @@
 OEIS A387471 - proposed revision
-Prepared for author review.
+Prepared for author review. Retain the existing examples, cross-references,
+links, offset, and other metadata. The proposed text below updates the
+proof and formulas and adds a reference and a link.
 
 COMMENTS (replacement)
 
@@ -8,6 +10,8 @@ from each vertex of an equilateral triangle is concurrent, when each
 vertex has m internal cevians dividing its angle into m+1 equal sectors.
 For m >= 1, d(m) = 0 if m is even, 3*m-2 if m is odd and m is not
 congruent to 9 modulo 10, and 3*m+10 if m is congruent to 9 modulo 10.
+The sequence takes the odd cases, a(n) = d(2*n-1). The three medians
+concur when m is odd, so a(n) >= 1 for every n >= 1.
 
 Put q = m+1, theta = Pi/(3*q), and (x,y,z) = theta*(i,j,k), with
 1 <= i,j,k < q, using the same cyclic orientation at the vertices.
@@ -41,12 +45,13 @@ REFERENCES
 J. H. Conway and A. J. Jones, Trigonometric diophantine equations
 (On vanishing sums of roots of unity), Acta Arithmetica 30 (1976),
 no. 3, 229-240, Theorem 7. DOI: 10.4064/aa-30-3-229-240.
+https://mathweb.ucsd.edu/~tgrubb/trig_dio.pdf
 
 LINK (proposed URL for use after publication on the main branch)
 
 Constantinos Kourouzides, Interior Triple Concurrencies of Equal-Angle
 Cevians in an Equilateral Triangle: An Exact Enumeration and a Proof
-of OEIS A387471 (PDF).
+of OEIS A387471, version 1.0, November 28, 2026 (PDF).
 https://github.com/Constakour/equal-angle-cevian-concurrency/blob/main/docs/equal_angle_cevian_concurrency.pdf
 
 EDITORIAL NOTE
