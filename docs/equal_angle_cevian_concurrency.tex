@@ -1,0 +1,605 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{tikz,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Interior Triple Concurrencies of Equal-Angle Cevians in an Equilateral Triangle},
+  pdfauthor={Constantinos Kourouzides}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+\title{Interior Triple Concurrencies of Equal-Angle\texorpdfstring{\\}{ }Cevians in an Equilateral Triangle\\[0.65ex]
+  \large\itshape An Exact Enumeration and a Proof of OEIS A387471}
+\author{Constantinos Kourouzides}
+\date{Version 1.0 --- November 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Divide each vertex angle of an equilateral triangle into \(m+1\) equal sectors
+by \(m\) internal cevians. We classify the interior points at which one
+cevian from each vertex meets. There are no such points for even \(m\).
+For odd \(m\), there are \(3m-2\) points on the medians and exactly twelve
+additional points if \(10\mid m+1\). Trigonometric Ceva reduces the problem
+to a signed three-cosine relation to which Conway and Jones's classification
+applies. This proves the formula for OEIS A387471.
+\end{abstract}
+
+\section{The enumeration problem}
+
+Equal angular spacing prescribes the cevians at each vertex, even though
+their feet do not divide the opposite side into equal lengths. A point
+where one cevian from each vertex meets can be detected by Ceva's theorem.
+The enumeration problem is to identify all such triples at any angular
+resolution. The three medians give the simplest example, and the case of
+nine cevians per vertex shows that some concurrencies can avoid all the
+medians. The odd-parameter cases form OEIS A387471 \cite{oeis}.
+
+For a positive integer \(m\), let \(d(m)\) count the distinct interior
+points where three such cevians, one from each vertex, meet.
+
+\begin{theorem}\label{thm:main}
+For every positive integer \(m\),
+\begin{equation}\label{eq:counts}
+  d(m)=\begin{cases}
+    0, & m\text{ even},\\
+    3m-2, & m\text{ odd and }m\not\equiv9\pmod{10},\\
+    3m+10, & m\equiv9\pmod{10}.
+  \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:oeis}
+For \(n\geq1\), the term \(a(n)=d(2n-1)\) of A387471 is
+\[
+  a(n)=6n-5+12\,\mathbf{1}_{5\mid n}
+  =\begin{cases}6n-5,&5\nmid n,\\6n+7,&5\mid n.\end{cases}
+\]
+\end{corollary}
+
+\section{Cevian indices and trigonometric Ceva}\label{sec:geometry}
+
+Label the vertices \(U,V,W\) counterclockwise. Set \(q=m+1\),
+\(L=\pi/3\), and \(\theta=L/q\). At \(U\), measure angles from
+\(UV\) toward \(UW\). At \(V\), measure from \(VW\) toward \(VU\),
+and at \(W\), from \(WU\) toward \(WV\). The index \(r\) at a vertex
+denotes the ray at angle \(r\theta\), for \(1\leq r\leq q-1\).
+Each ray meets the open opposite side, and the segment to this foot is
+the corresponding cevian. Let \(i,j,k\) be the indices at \(U,V,W\),
+respectively, with feet \(D,E,F\) and initial angles
+\(x=i\theta\), \(y=j\theta\), \(z=k\theta\)
+(Figure~\ref{fig:orientation}).
+
+\begin{figure}[tbp]
+  \centering
+  \begin{tikzpicture}[x=7cm,y=7cm,vertex label/.style={font=\small,inner sep=2pt}]
+    % Illustrate the convention with q=6 and (i,j,k)=(2,3,4).
+    \pgfmathsetmacro{\height}{sqrt(3)/2}
+    \pgfmathsetmacro{\angleU}{20}
+    \pgfmathsetmacro{\angleV}{30}
+    \pgfmathsetmacro{\angleW}{40}
+    \pgfmathsetmacro{\ratioU}{sin(\angleU)/sin(60-\angleU)}
+    \pgfmathsetmacro{\ratioV}{sin(\angleV)/sin(60-\angleV)}
+    \pgfmathsetmacro{\ratioW}{sin(\angleW)/sin(60-\angleW)}
+    \pgfmathsetmacro{\fractionU}{\ratioU/(1+\ratioU)}
+    \pgfmathsetmacro{\fractionV}{\ratioV/(1+\ratioV)}
+    \pgfmathsetmacro{\fractionW}{\ratioW/(1+\ratioW)}
+    \pgfmathsetmacro{\normalization}{1+\ratioU+\ratioU*\ratioV}
+    \coordinate (U) at (0,0);
+    \coordinate (V) at (1,0);
+    \coordinate (W) at (.5,\height);
+    \coordinate (D) at ({1-\fractionU/2},{\height*\fractionU});
+    \coordinate (E) at ({(1-\fractionV)/2},{\height*(1-\fractionV)});
+    \coordinate (F) at (\fractionW,0);
+    \coordinate (P) at ({(1+\ratioU/2)/\normalization},
+                        {\height*\ratioU/\normalization});
+    \draw[black!75,line width=.65pt] (U)--(V)--(W)--cycle;
+    \draw[blue!55!black,line width=.65pt] (U)--(D) (V)--(E) (W)--(F);
+    \draw[->] (U) ++(0:9mm) arc[start angle=0,end angle=\angleU,radius=9mm];
+    \draw[->] (V) ++(120:9mm) arc[start angle=120,end angle={120+\angleV},radius=9mm];
+    \draw[->] (W) ++(240:9mm) arc[start angle=240,end angle={240+\angleW},radius=9mm];
+    \path (U) ++(10:14mm) node[vertex label] {$x$};
+    \path (V) ++(135:14mm) node[vertex label] {$y$};
+    \path (W) ++(260:14mm) node[vertex label] {$z$};
+    \fill[blue!55!black] (P) circle[radius=1.5pt];
+    \node[vertex label,above right] at (P) {$P$};
+    \node[vertex label,below left] at (U) {$U$};
+    \node[vertex label,below right] at (V) {$V$};
+    \node[vertex label,above] at (W) {$W$};
+    \node[vertex label,above right] at (D) {$D$};
+    \node[vertex label,above left] at (E) {$E$};
+    \node[vertex label,below] at (F) {$F$};
+  \end{tikzpicture}
+  \caption{The angles \(x=i\theta\), \(y=j\theta\), and \(z=k\theta\) are
+    measured from \(UV\), \(VW\), and \(WU\), respectively.
+    Here \(q=6\) and \((i,j,k)=(2,3,4)\).}
+  \label{fig:orientation}
+\end{figure}
+
+\begin{lemma}[Trigonometric Ceva for internal cevians]\label{lem:ceva}
+In a triangle \(UVW\), let \(D\in VW\), \(E\in WU\), and \(F\in UV\)
+lie in the open sides. The cevians \(UD,VE,WF\) meet in the interior
+if and only if
+\[
+  \frac{\sin\angle VUD}{\sin\angle DUW}
+  \frac{\sin\angle WVE}{\sin\angle EVU}
+  \frac{\sin\angle UWF}{\sin\angle FWV}=1.
+\]
+\end{lemma}
+\begin{proof}
+This is the trigonometric form of Ceva \cite{trigceva}. To see the
+orientation and the converse, let \([XYZ]\) denote unsigned area. The
+ratio \([UVD]/[UDW]\) is \(VD/DW\) by the common altitude to \(VW\).
+The formula for area using two sides and their included angle gives
+\[
+  \frac{VD}{DW}=\frac{UV}{UW}\frac{\sin\angle VUD}{\sin\angle DUW}.
+\]
+The two cyclic identities for \(WE/EU\) and \(UF/FV\) give factors
+\(VW/VU\) and \(WU/WV\), respectively. All three side-length factors
+cancel. Ordinary Ceva and its converse therefore give the equivalence.
+The segments \(UD\) and \(VE\) cross in the interior because their
+endpoints alternate on the triangle boundary. When the product is one,
+the converse places \(WF\) through that interior crossing.
+\end{proof}
+
+With \(R(t)=\sin t/\sin(L-t)\) for \(0<t<L\), the condition becomes
+\begin{equation}\label{eq:ceva}
+ R(i\theta)R(j\theta)R(k\theta)
+ =\frac{\sin(i\theta)}{\sin((q-i)\theta)}
+  \frac{\sin(j\theta)}{\sin((q-j)\theta)}
+  \frac{\sin(k\theta)}{\sin((q-k)\theta)}=1.
+\end{equation}
+Two distinct cevians from one vertex meet only at that vertex. Thus an
+interior concurrency point determines its three vertex indices uniquely.
+Conversely, each triple satisfying \eqref{eq:ceva} yields exactly one
+interior point, as in Lemma~\ref{lem:ceva}. We may count ordered triples,
+with the coordinate positions attached to \(U,V,W\).
+
+\section{Reduction to three sines}\label{sec:reduction}
+
+Since the denominators in \eqref{eq:ceva} are positive, that equation
+is equivalent to
+\begin{equation}\label{eq:products}
+  \sin x\sin y\sin z=\sin(L-x)\sin(L-y)\sin(L-z).
+\end{equation}
+Write \(T_1=x+y-z\), \(T_2=x+z-y\), \(T_3=y+z-x\), and \(S=x+y+z\).
+The product-to-sum identity gives
+\begin{align*}
+ 4\sin x\sin y\sin z
+   &=\sin T_1+\sin T_2+\sin T_3-\sin S,\\
+ 4\sin(L-x)\sin(L-y)\sin(L-z)
+   &=\sin(L-T_1)+\sin(L-T_2)+\sin(L-T_3)-\sin(3L-S).
+\end{align*}
+Here \((L-x)+(L-y)-(L-z)=L-T_1\), with the analogous expressions
+for \(T_2,T_3\), and \(3L-S=\pi-S\). Subtracting the second line
+from the first cancels the two total-angle terms because
+\(\sin(\pi-S)=\sin S\). For each \(T_\ell\),
+\[
+ \sin T_\ell-\sin(L-T_\ell)
+   =2\cos(L/2)\sin(T_\ell-L/2).
+\]
+Dividing by \(2\cos(L/2)=\sqrt3\) shows that \eqref{eq:products} holds
+if and only if
+\begin{equation}\label{eq:three-sines}
+ \sin\alpha+\sin\beta+\sin\gamma=0,
+ \qquad
+ (\alpha,\beta,\gamma)=(T_1-L/2,T_2-L/2,T_3-L/2).
+\end{equation}
+Since \(0<x,y,z<L\), each \(T_\ell\) lies strictly between \(-L\)
+and \(2L\). Thus \(\alpha,\beta,\gamma\in(-\pi/2,\pi/2)\).
+All three are rational multiples of \(\pi\). Specifically,
+\begin{equation}\label{eq:integer-map}
+ (\alpha,\beta,\gamma)=\frac{\pi}{6q}(A,B,C),\qquad
+ \begin{cases}
+ A=2(i+j-k)-q,\\
+ B=2(i+k-j)-q,\\
+ C=2(j+k-i)-q.
+ \end{cases}
+\end{equation}
+Pairwise addition gives \(A+B=4i-2q\), \(A+C=4j-2q\), and
+\(B+C=4k-2q\). It follows that
+\begin{equation}\label{eq:integer-inverse}
+ (i,j,k)=\frac14(A+B+2q,\ A+C+2q,\ B+C+2q).
+\end{equation}
+Substitution gives \(2(i+j-k)-q=A\) and cyclically recovers \(B,C\),
+so the inverse works in both directions. An integer triple \((A,B,C)\)
+comes from admissible indices exactly when the three numerators in
+\eqref{eq:integer-inverse} are multiples of four in \([4,4(q-1)]\).
+The angular form follows by adding, for instance,
+\(\alpha+\beta=2x-L\), and likewise for \(y,z\):
+\begin{equation}\label{eq:angular-inverse}
+ (x,y,z)=\frac12(\alpha+\beta+L,\ \alpha+\gamma+L,\ \beta+\gamma+L).
+\end{equation}
+For admissibility in this form, each entry must be strictly between
+\(0\) and \(L\) and be an integer multiple of \(\theta\).
+
+The expressions \(T_1=S-2z\), \(T_2=S-2y\), and \(T_3=S-2x\)
+show that permuting the transformed coordinates permutes the original
+ones, and conversely. By \eqref{eq:angular-inverse}, simultaneous
+sign reversal sends each original angle \(t\) to \(L-t\), that is,
+each index \(r\) to \(q-r\).
+
+\section{Solutions through a median}
+
+\begin{proposition}\label{prop:median}
+The concurrent triples for which at least one of \(\alpha,\beta,\gamma\)
+vanishes occur precisely for even \(q\). They are the permutations of
+\((r,q-r,q/2)\), with \(1\leq r\leq q-1\), and number \(3q-5\).
+\end{proposition}
+\begin{proof}
+By permuting, take \(\alpha=0\). On \((-\pi/2,\pi/2)\) sine is odd
+and strictly increasing. Equation \eqref{eq:three-sines} gives
+\(\beta=-\gamma\), so \eqref{eq:angular-inverse} gives \(z=L/2\)
+and \(x+y=L\). These conditions also imply \(\alpha=0\) and
+\(\beta=-\gamma\), so the converse follows from
+\eqref{eq:three-sines}. Equivalently, \(k=q/2\) and \(i+j=q\).
+The index \(q/2\) is integral exactly when \(q\) is even, and its
+angle bisector is a median in an equilateral triangle. Any concurrency
+on that median has complementary indices at the other two vertices by
+\eqref{eq:ceva} and the strict increase of \(R\)
+(its derivative is \(\sin L/\sin^2(L-t)>0\)).
+
+Fixing the median at each of the three vertex positions gives a family
+of \(q-1\) ordered triples. If two positions are median indices, then
+the third must also be \(q/2\). Consequently each pairwise intersection
+and the triple intersection consist exactly of the all-median triple,
+which gives the centroid. Inclusion--exclusion gives
+\(3(q-1)-3+1=3q-5\).
+\end{proof}
+
+\section{Rational three-sine relations}
+
+\subsection{The classification of Conway and Jones}
+
+The following is the restriction of Conway and Jones's Theorem~7
+\cite[p.~238]{conwayjones} to at most three distinct cosine angles.
+Let \(\mathcal U\) be a set of one, two, or three distinct rational
+multiples of \(\pi\) in \((0,\pi/2)\), and let
+\(\sum_{u\in\mathcal U}c_u\cos u=b\) with all \(c_u\) nonzero and
+\(c_u,b\) rational. Assume that \(\mathcal U\) is minimal in the
+following sense. No proper nonempty subset admits any nontrivial
+rational linear combination of its cosines with a rational value.
+The coefficients of a possible relation on a subset are free to vary
+and its rational value may be arbitrary. On a minimal support, two
+rational-valued relations are proportional. Otherwise one could eliminate
+one cosine between them and obtain a nontrivial relation with rational
+value on a proper subset. Up to reordering and multiplying the entire
+equation by a nonzero rational scalar, the relation is one of
+\begin{align}
+ \cos(\pi/3)&=1/2,\label{eq:cj-one}\\
+ \cos(\pi/5)-\cos(2\pi/5)&=1/2,\label{eq:cj-two}\\
+ -\cos\phi+\cos(\pi/3-\phi)+\cos(\pi/3+\phi)&=0,
+   \qquad 0<\phi<\pi/6,\label{eq:cj-continuous}\\
+ \cos(\pi/7)-\cos(2\pi/7)+\cos(3\pi/7)&=1/2,\label{eq:cj-seven}\\
+ \cos(\pi/5)-\cos(\pi/15)+\cos(4\pi/15)&=1/2,\label{eq:cj-fifteen-a}\\
+ -\cos(2\pi/5)+\cos(2\pi/15)-\cos(7\pi/15)&=1/2.\label{eq:cj-fifteen-b}
+\end{align}
+In \eqref{eq:cj-continuous}, \(\phi/\pi\) is rational. The four
+other entries of the published theorem have four distinct angles.
+Among the displayed relations only \eqref{eq:cj-continuous} has
+rational value zero, a property preserved under nonzero scaling.
+
+The pentagonal values can also be obtained directly. Let
+\(\omega=e^{2\pi\mathrm{i}/5}\) and
+\(h=\omega+\omega^{-1}=2\cos(2\pi/5)>0\). The sum of the five
+roots gives \(1+h+(h^2-2)=0\), hence \(h=(\sqrt5-1)/2\). Also
+\(2\cos(\pi/5)=-2\cos(4\pi/5)=2-h^2=1+h\). Thus
+\begin{equation}\label{eq:golden-values}
+ \cos(\pi/5)=\frac{1+\sqrt5}{4},\qquad
+ \cos(2\pi/5)=\frac{\sqrt5-1}{4}.
+\end{equation}
+Their difference is \(1/2\) and their sum is \(\sqrt5/2>1\).
+
+\subsection{The signed relation and its support}
+
+\begin{lemma}\label{lem:classification}
+Let \(\alpha,\beta,\gamma\) be nonzero rational multiples of \(\pi\)
+in \((-\pi/2,\pi/2)\). They satisfy \eqref{eq:three-sines} precisely
+when, up to permutation and simultaneous sign reversal, they are of
+one of the following forms:
+\begin{align}
+ \text{\rm I}\qquad
+ &\left(\phi-\frac{\pi}{2},\ \frac{\pi}{6}+\phi,\ \frac{\pi}{6}-\phi\right),
+   \qquad 0<\phi<\frac{\pi}{6},\quad \phi/\pi\in\mathbb Q,
+ \label{eq:type-i}\\
+ \text{\rm II}\qquad
+ &\left(\frac{3\pi}{10},\ -\frac{\pi}{10},\ -\frac{\pi}{6}\right).
+ \label{eq:type-ii}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For each of the three angles \(t\), put \(u_t=\pi/2-|t|\) and write
+\(\sin t=\operatorname{sgn}(t)\cos u_t\). The numbers \(u_t\) are
+rational multiples of \(\pi\) strictly between \(0\) and \(\pi/2\).
+Collect identical cosine angles, adding the coefficients \(\pm1\)
+and discarding any zero coefficients. The sum of all coefficients
+before collection is odd, so some coefficient survives.
+
+\smallskip\noindent\emph{Support of size one or two.}
+A single cosine is positive and cannot give a nontrivial zero relation.
+Suppose a relation with two distinct cosines and two nonzero rational
+coefficients has value zero. If either cosine is rational, the other
+must be rational as well. By the one-angle case \eqref{eq:cj-one},
+each would have angle \(\pi/3\), contrary to distinctness. If neither
+cosine is rational, the pair is minimal. The two-angle case
+\eqref{eq:cj-two} then forces a nonzero rational value. Thus a zero
+relation must retain three distinct angles with coefficients \(\pm1\).
+
+\smallskip\noindent\emph{Minimal support of size three.}
+If no proper subset admits a rational value with nonzero rational
+coefficients, the theorem applies to the three-term relation itself.
+Its value is zero, and the only eligible entry is
+\eqref{eq:cj-continuous}. The scalar is \(1\) or \(-1\) because
+all original coefficients are \(\pm1\). Choosing the global sign
+as in \eqref{eq:cj-continuous} and taking the signed complements
+of the three angles yields \eqref{eq:type-i}.
+
+\smallskip\noindent\emph{Nonminimal support of size three.}
+First suppose one cosine is rational. Its angle must be \(\pi/3\)
+by \eqref{eq:cj-one}, and the other two are irrational because the
+angles are distinct. Moving the rational cosine to the other side of
+the zero relation gives a minimal rational relation on the remaining
+pair, which must have angles \(\pi/5,2\pi/5\) by \eqref{eq:cj-two}.
+If instead all three cosines are irrational, nonminimality supplies a
+proper pair with a rational relation. Each member has a nonzero
+coefficient in that relation, because a one-angle relation would
+make that cosine rational. The pair is minimal and must again have
+angles \(\pi/5,2\pi/5\).
+
+In either situation, examine the coefficients of this pair in the
+original zero relation. Equal signs give a contribution of magnitude
+\(\sqrt5/2>1\) by \eqref{eq:golden-values}; the third cosine lies in
+\((0,1)\) and cannot cancel it. Opposite signs give a contribution of
+magnitude \(1/2\). The third cosine must then be \(1/2\) with the
+opposite sign, hence its angle is \(\pi/3\). In particular the case
+of three irrational cosines cannot occur. Up to sign the relation is
+\[
+ \cos(\pi/5)-\cos(2\pi/5)-\cos(\pi/3)=0,
+\]
+which yields \eqref{eq:type-ii} by taking signed complements.
+
+For the converse, the sine sum of \eqref{eq:type-i} is
+\(-\cos\phi+2\sin(\pi/6)\cos\phi=0\). For \eqref{eq:type-ii},
+\eqref{eq:golden-values} yields
+\(\sin(3\pi/10)-\sin(\pi/10)=\cos(\pi/5)-\cos(2\pi/5)=1/2\),
+which equals \(\sin(\pi/6)\). Both forms have three nonzero angles
+in the stated range. Permutation and simultaneous sign reversal
+preserve the zero sum.
+\end{proof}
+
+\section{Admissible triples and proof of the enumeration}
+
+\begin{proposition}\label{prop:exceptions}
+The only concurrent triples with three nonzero transformed angles occur
+when \(10\mid q\). For \(q=10s\), they are the twelve ordered triples
+formed by permuting \((s,7s,8s)\) and \((2s,3s,9s)\).
+\end{proposition}
+\begin{proof}
+For Type I in \eqref{eq:type-i}, the three pair sums in the order
+\((\alpha+\beta,\alpha+\gamma,\beta+\gamma)\) are
+\((2\phi-L,-L,L)\). Thus \eqref{eq:angular-inverse} gives
+\((\phi,0,L)\), and sign reversal gives \((L-\phi,L,0)\).
+Under any permutation, two of the rays are triangle sides, so there
+are no admissible triples of Type I.
+
+For Type II in \eqref{eq:type-ii}, \eqref{eq:integer-map} gives
+\((A,B,C)=(9q/5,-3q/5,-q)\) in the displayed order. The inverse
+formula \eqref{eq:integer-inverse}, used here on the exact rational
+candidates, gives
+\[
+ (i,j,k)=(4q/5,7q/10,q/10),\qquad
+ (q-i,q-j,q-k)=(q/5,3q/10,9q/10).
+\]
+The first triple requires \(q/10\in\mathbb Z\), and the second
+requires \(3q/10\in\mathbb Z\), which is equivalent since
+\(\gcd(3,10)=1\). If \(q=10s\), all entries are integral and
+lie between \(s\) and \(9s\), hence in \([1,q-1]\) for \(s\geq1\).
+
+The entries of each triple are distinct and the two sets of entries
+are different, so there are six permutations in each family and
+no common ordered triples. The median index \(5s\) occurs in neither.
+Every one of the twelve triples satisfies \eqref{eq:ceva}: applying
+the forward transformation gives Type II or a permutation or sign
+reversal thereof, and the verified sine identity implies Ceva by the
+reversible steps of Section~\ref{sec:reduction}. The bijection of
+Section~\ref{sec:geometry} yields twelve
+distinct interior points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:oeis}]
+Propositions~\ref{prop:median} and \ref{prop:exceptions} exhaust
+the cases of \eqref{eq:three-sines}. If \(q\) is odd, neither
+contributes. If \(q\) is even with \(10\nmid q\), there are
+\(3q-5=3m-2\) points. For \(10\mid q\) there are
+\(3q-5+12=3m+10\) points. Since \(q=m+1\), even \(m\) gives odd
+\(q\), and \(10\mid q\) is equivalent to \(m\equiv9\pmod{10}\).
+For \(m=2n-1\), one has \(q=2n\), \(3m-2=6n-5\), and
+\(10\mid q\) exactly when \(5\mid n\). Thus the twelve extra points
+appear every fifth term of A387471.
+\end{proof}
+
+\section{Examples and exact computational audit}
+
+For \(m=3\) there are seven points on the medians. For \(m=9\) there
+are 25 points on the medians and twelve further points, giving 37 in
+total. The exceptional triples in this case are the permutations of
+\((1,7,8)\) and \((2,3,9)\). For \(m=19\) the twelve come from
+\((2,14,16)\) and \((4,6,18)\). Figure~\ref{fig:examples} shows the
+configurations for \(m=3\) and \(m=9\). To plot a concurrency point,
+write its barycentric coordinates with respect to \(U,V,W\). The
+side ratios \(VD/DW=R(x)\) and \(WE/EU=R(y)\) give weights
+\((R(x)R(y),1,R(x))\). The figures use these weights and the
+side-division ratios to position the points and cevian feet.
+
+\begin{figure}[!htbp]
+  \centering
+  % For unit side length take U=(0,0), V=(1,0), W=(1/2,sqrt(3)/2).
+  % The fractional distance to a cevian foot is R/(1+R).
+  \newcommand{\DrawCevianTriangle}[1]{%
+    \pgfmathsetmacro{\height}{sqrt(3)/2}
+    \pgfmathtruncatemacro{\lastindex}{#1-1}
+    \coordinate (U) at (0,0);
+    \coordinate (V) at (1,0);
+    \coordinate (W) at (.5,\height);
+    \foreach \cevianindex in {1,...,\lastindex} {
+      \pgfmathsetmacro{\cevianangle}{60*\cevianindex/#1}
+      \pgfmathsetmacro{\footfraction}
+        {sin(\cevianangle)/(sin(\cevianangle)+sin(60-\cevianangle))}
+      \draw[black!32,line width=.29pt]
+        (U)--({1-\footfraction/2},{\height*\footfraction})
+        (V)--({(1-\footfraction)/2},{\height*(1-\footfraction)})
+        (W)--(\footfraction,0);
+    }
+    \draw[black!75,line width=.62pt] (U)--(V)--(W)--cycle;
+    \node[below left] at (U) {$U$};
+    \node[below right] at (V) {$V$};
+    \node[above] at (W) {$W$};
+  }
+  % P has barycentric weights (R(i)R(j),1,R(i)) in the order (U,V,W).
+  \newcommand{\DrawCevianPoint}[4]{%
+    \begingroup
+    \pgfmathsetmacro{\height}{sqrt(3)/2}
+    \pgfmathsetmacro{\ratioU}{sin(60*#2/#1)/sin(60*(#1-#2)/#1)}
+    \pgfmathsetmacro{\ratioV}{sin(60*#3/#1)/sin(60*(#1-#3)/#1)}
+    \pgfmathsetmacro{\normalization}{1+\ratioU+\ratioU*\ratioV}
+    \node[#4] at ({(1+\ratioU/2)/\normalization},
+                    {\height*\ratioU/\normalization}) {};
+    \endgroup
+  }
+  \newcommand{\DrawMedianPoints}[1]{%
+    \pgfmathtruncatemacro{\lastindex}{#1-1}
+    \pgfmathtruncatemacro{\medianindex}{#1/2}
+    \foreach \cevianindex in {1,...,\lastindex} {
+      \DrawCevianPoint{#1}{\medianindex}{\cevianindex}{median point}
+      \ifnum\cevianindex=\medianindex\relax\else
+        \pgfmathtruncatemacro{\complementindex}{#1-\cevianindex}
+        \DrawCevianPoint{#1}{\cevianindex}{\medianindex}{median point}
+        \DrawCevianPoint{#1}{\cevianindex}{\complementindex}{median point}
+      \fi
+    }
+  }
+  \tikzset{
+    cevian panel/.style={x=6cm,y=6cm,every node/.style={font=\small,inner sep=2pt}},
+    median point/.style={circle,fill=blue!55!black,draw=white,line width=.25pt,
+                         minimum size=3.4pt,inner sep=0pt},
+    exceptional point/.style={rectangle,fill=orange!80!black,draw=white,line width=.25pt,
+                              minimum size=3.6pt,inner sep=0pt}
+  }
+  \begin{minipage}[b]{.47\linewidth}
+    \centering
+    \begin{tikzpicture}[cevian panel]
+      \DrawCevianTriangle{4}
+      \DrawMedianPoints{4}
+    \end{tikzpicture}\par
+    \smallskip
+    \(m=3\) (7 points)
+  \end{minipage}\hfill
+  \begin{minipage}[b]{.47\linewidth}
+    \centering
+    \begin{tikzpicture}[cevian panel]
+      \DrawCevianTriangle{10}
+      \DrawMedianPoints{10}
+      \foreach \firstindex/\secondindex in {
+        1/7,1/8,7/1,7/8,8/1,8/7,2/3,2/9,3/2,3/9,9/2,9/3
+      } {
+        \DrawCevianPoint{10}{\firstindex}{\secondindex}{exceptional point}
+      }
+    \end{tikzpicture}\par
+    \smallskip
+    \(m=9\) (37 points)
+  \end{minipage}
+  \caption{All internal cevians for \(m=3\) and \(m=9\).
+    Blue circles mark median-generated concurrencies.
+    Orange squares mark the twelve pentagonal concurrencies.}
+  \label{fig:examples}
+\end{figure}
+
+The accompanying repository \cite{repo} includes an integer-arithmetic
+audit of the predicted sets of ordered triples. For any fixed \(q\),
+let \(\zeta=e^{2\pi\mathrm{i}/(12q)}\). By \eqref{eq:integer-map},
+the left side of \eqref{eq:three-sines} multiplied by \(2\mathrm{i}\)
+is
+\begin{equation}\label{eq:cyclotomic}
+ \zeta^A+\zeta^B+\zeta^C-\zeta^{-A}-\zeta^{-B}-\zeta^{-C}.
+\end{equation}
+Reducing exponents modulo \(12q\) represents this expression as
+the value of an integer polynomial at \(\zeta\). As
+\(\Phi_{12q}\) is the minimal polynomial of \(\zeta\) over
+\(\mathbb Q\), that value is zero exactly when the polynomial has zero
+remainder modulo \(\Phi_{12q}\). The verifier tests this criterion on
+the admissible index triples and compares the resulting sets with the
+predicted sets. The sets agreed for every \(1\leq m\leq60\). The
+original numerical test also passed for \(1\leq m\leq200\). Both tests
+use the full parameter \(m\), including even values. Theorem~\ref{thm:main}
+follows from the preceding classification for arbitrary \(m\).
+
+\section{Conclusion}
+
+The rational three-sine equation accounts for the entire enumeration.
+A zero transformed angle places the concurrency on a median. Of the
+two families with nonzero angles, one reaches the triangle boundary and
+the other gives interior points on precisely those angular grids with
+\(10\mid q\). This proves the formula for all positive integer
+parameters using the published Conway--Jones classification.
+
+\appendix
+\section{The earlier even-parameter argument}\label{app:even}
+
+The previous sketch in A387471 \cite{oeis} uses \(R(t)R(L-t)=1\)
+and \(R(u)R(v)<R(u+v)\) for \(0<u,v<L/2\). Indeed
+\(R(v)<1\) and \(R(u)<R(u+v)\). With \(q\) odd no index equals
+\(q/2\). One of the two half-intervals then contains at least two
+indices. To arrange two below the midpoint, replace all three
+indices by their complements when two are above it. This operation
+inverts the Ceva product and preserves the assumed concurrency.
+
+With \(i,j<q/2\), \eqref{eq:ceva} and the strict inequality give
+\[
+ R(k\theta)=\frac{1}{R(i\theta)R(j\theta)}
+   >\frac{1}{R((i+j)\theta)}=R((q-i-j)\theta).
+\]
+By strict increase, \(i+j+k>q\). The comparison in the sketch would
+need \(i+j+k\leq q\) to conclude that
+\(R((i+j)\theta)R(k\theta)\leq1\). That bound has no basis in the
+setup, so the sketch gives no contradiction. Theorem~\ref{thm:main}
+establishes even-parameter vanishing through the classification.
+
+\section*{Acknowledgments}
+
+The author thanks Alexandros Pantelides for discussions.
+ChatGPT and OpenAI Codex assisted with developing and checking the
+argument and with preparing the manuscript, figures, and computational
+audit.
+
+\begin{thebibliography}{9}
+\bibitem{trigceva}
+A. Bogomolny, \emph{Trigonometric Form of Ceva's Theorem}, Cut-the-Knot.
+\newline\url{https://www.cut-the-knot.org/triangle/TrigCeva.shtml}.
+
+\bibitem{conwayjones}
+J. H. Conway and A. J. Jones, \emph{Trigonometric diophantine equations
+(On vanishing sums of roots of unity)}, Acta Arith. \textbf{30} (1976),
+no.~3, 229--240.
+\href{https://doi.org/10.4064/aa-30-3-229-240}{doi:10.4064/aa-30-3-229-240}.
+\newline\url{https://mathweb.ucsd.edu/~tgrubb/trig_dio.pdf}.
+
+\bibitem{repo}
+C. Kourouzides, \emph{Equal-angle cevian concurrency}, source code and data,
+\url{https://github.com/Constakour/equal-angle-cevian-concurrency}.
+
+\bibitem{oeis}
+The OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+entry A387471 by C. Kourouzides, \url{https://oeis.org/A387471}.
+\end{thebibliography}
+
+\end{document}
