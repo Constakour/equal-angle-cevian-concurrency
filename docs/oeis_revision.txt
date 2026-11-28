@@ -1,0 +1,61 @@
+OEIS A387471 - proposed revision
+Prepared for author review.
+
+COMMENTS (replacement)
+
+Let d(m) be the number of distinct interior points at which one cevian
+from each vertex of an equilateral triangle is concurrent, when each
+vertex has m internal cevians dividing its angle into m+1 equal sectors.
+For m >= 1, d(m) = 0 if m is even, 3*m-2 if m is odd and m is not
+congruent to 9 modulo 10, and 3*m+10 if m is congruent to 9 modulo 10.
+
+Put q = m+1, theta = Pi/(3*q), and (x,y,z) = theta*(i,j,k), with
+1 <= i,j,k < q, using the same cyclic orientation at the vertices.
+Trigonometric Ceva equates sin(x)*sin(y)*sin(z) to the product of the
+sines of their complements in Pi/3. Product-to-sum gives
+sin(alpha)+sin(beta)+sin(gamma) = 0, with alpha = x+y-z-Pi/6 and the
+other angles obtained by choosing each of y and x in turn as the
+subtracted variable. All three angles are in (-Pi/2,Pi/2).
+
+If one transformed angle vanishes, the indices are permutations of
+(r,q-r,q/2), where 1 <= r < q. These give 3*q-5 triples for even q,
+counting the all-median case once. For three nonzero angles, write
+the sine equation as a signed cosine relation. By Conway and Jones,
+Theorem 7, the minimal zero relations on three distinct cosine angles
+have the continuous form. Inverting that form gives angles 0 and
+Pi/3 at two vertices, so those rays are sides. A relation on one or
+two distinct cosine angles cannot have value zero. In the nonminimal
+case the rational singleton and the pentagonal pair yield
+sin(3*Pi/10)-sin(Pi/10)-sin(Pi/6) = 0, up to permutation and overall
+sign. Its inverse gives the permutations of (s,7*s,8*s) and
+(2*s,3*s,9*s), which are admissible exactly when q = 10*s. These give
+twelve extra points. Distinct concurrent triples give distinct points.
+
+FORMULA
+
+a(n) = d(2*n-1) = 6*n-5 if n is not divisible by 5, and 6*n+7 otherwise.
+G.f.: 6*x/(1-x)^2 - 5*x/(1-x) + 12*x^5/(1-x^5).
+
+REFERENCES
+
+J. H. Conway and A. J. Jones, Trigonometric diophantine equations
+(On vanishing sums of roots of unity), Acta Arithmetica 30 (1976),
+no. 3, 229-240, Theorem 7. DOI: 10.4064/aa-30-3-229-240.
+
+LINK (proposed URL for use after publication on the main branch)
+
+Constantinos Kourouzides, Interior Triple Concurrencies of Equal-Angle
+Cevians in an Equilateral Triangle: An Exact Enumeration and a Proof
+of OEIS A387471 (PDF).
+https://github.com/Constakour/equal-angle-cevian-concurrency/blob/main/docs/equal_angle_cevian_concurrency.pdf
+
+EDITORIAL NOTE
+
+The uniform proof supersedes the previous even-parameter sketch.
+Pigeonhole gives two indices on the same side of q/2. Complementing
+all indices if needed puts both below q/2 and preserves the Ceva
+condition. For the resulting i,j, the strict inequality and reciprocal
+identity give R((q-k)*theta) < R((i+j)*theta). Monotonicity therefore
+forces i+j+k > q, whereas the old final comparison requires
+i+j+k <= q. Remove the former even-parameter sketch and the conjecture
+labels on the formula and generating function.
