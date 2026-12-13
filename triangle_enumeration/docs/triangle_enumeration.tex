@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm]{geometry}
+\usepackage{booktabs,microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Counting Triangles of All Sizes in Equal-Angle Cevian Configurations},
+  pdfauthor={Constantinos Kourouzides}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\definecolor{triangleBlue}{HTML}{135A72}
+\definecolor{triangleFill}{HTML}{B5DFE8}
+\tikzset{
+  boundary/.style={draw=black!76,line width=.58pt,line join=round},
+  cevian/.style={draw=black!52,line width=.36pt},
+  highlight fill/.style={fill=triangleFill},
+  highlight stroke/.style={draw=triangleBlue,line width=.95pt,line join=round},
+  vertex label/.style={font=\small,inner sep=2pt},
+  panel label/.style={font=\small,anchor=north,inner sep=1pt}
+}
+\input{triangle_figures.tex}
+
+\title{\textbf{Counting Triangles of All Sizes in\\ Equal-Angle Cevian Configurations}\\[.55em]
+  \large\itshape A Companion Sequence to OEIS A387471}
+\author{Constantinos Kourouzides}
+\date{Version 1.0 --- December 13, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Draw \(2n-1\) internal cevians from each vertex of an equilateral triangle,
+dividing each vertex angle into \(2n\) equal sectors. We count the distinct
+triangles of positive area bounded by the drawn segments, including composite
+triangles. Applying the general counting theorem of Jim Propp and Adam
+Propp-Gubin to the previously classified concurrencies of OEIS A387471 gives
+\(32n^3-18n^2-3n+5-12\,\mathbf{1}_{5\mid n}\), where \(\mathbf{1}_{5\mid n}\)
+equals \(1\) if \(5\mid n\) and \(0\) otherwise. We give a geometric proof of
+the reduction, exact enumerations by line determinants and point-incidence
+cliques, and a complete gallery for the three medians.
+\end{abstract}
+
+\section{The configuration and the objects counted}
+Let \(ABC\) be equilateral, with the vertices named counterclockwise. For
+\(n\geq 1\), place \(m=2n-1\) distinct internal cevians at each vertex so that
+the angle between consecutive rays, including the two boundary rays, is
+\(\pi/(6n)\). An internal cevian is the segment from its source vertex to its
+foot on the open opposite side. Include the three original side segments in
+the drawing. Let \(b(n)\) count the distinct positive-area triangles for which
+all three closed sides are subsets of this drawing. A side can pass through
+intermediate intersections. Count each triangle by its unordered set of
+vertices, even when another triangle is its image under a symmetry.
+
+The corners of a counted triangle may be original vertices, feet, or interior
+intersections. The outer triangle itself is counted. An elementary face is
+a connected component of the interior of \(ABC\) after removing the drawn
+segments. A triangular face yields one counted triangle, and the same drawing
+can support larger triangles whose interiors contain several faces.
+
+\begin{figure}[h!]
+  \centering
+  \MedianOverview
+  \caption{At \(n=1\) the cevians are the medians. Their feet are \(D,E,F\)
+  on \(BC,CA,AB\), respectively, and their common point is \(G\).
+  The six elementary faces are all triangles.}
+  \label{fig:median}
+\end{figure}
+
+\clearpage
+\section{Counting by supporting lines}
+
+\begin{theorem}[Propp and Propp-Gubin, Theorem 1~\cite{propp}]\label{thm:line-count}
+In a triangle with \(p_A,p_B,p_C\) distinct internal cevians from its three
+vertices, write \(d\) for the number of interior points at which three cevians
+meet. The number of triangles formed is
+\[
+  \binom{p_A+p_B+p_C+3}{3}-\sum_{X\in\{A,B,C\}}\binom{p_X+2}{3}-d.
+\]
+\end{theorem}
+
+\begin{proof}[Proof with the boundary incidences made explicit]
+The supporting lines are distinct. Lines in one fan have distinct directions.
+A line belonging to two different fans would contain two original vertices,
+so it would be a sideline, whereas an internal cevian enters the interior.
+In every case the drawn segment equals the intersection of its supporting
+line with the closed triangle. Two sidelines meet at a corner. A cevian
+meets all three sidelines at its source or its foot. Two cevians in one
+fan meet at their source. For cevians from different vertices, their four
+endpoints alternate along the boundary of the convex triangle. They are
+the diagonals of the resulting convex quadrilateral and cross in its
+interior. Thus all line pairs meet inside the closed triangle, including at
+open-side feet, and all their intersections are finite.
+
+In any unordered triple of distinct lines, equality of two pairwise
+intersections forces all three lines through the same point. Otherwise the
+three intersections are distinct and noncollinear. The segment between
+the two intersections on each line lies in its drawn chord by convexity.
+Conversely, the supporting line of a positive-length drawn side must be
+one of the listed lines. Each different line could cover at most one point
+of that side, and finitely many points cannot cover it. The triangle's
+three side lines therefore recover its unique unordered line triple.
+
+The triples through \(X\in\{A,B,C\}\) are the choices of three of its
+\(p_X\) cevians and two sidelines. Each triple has at most one common point,
+so there is no overlap between corners. A point on an open side belongs to
+its sideline and to at most one cevian, which must come from the opposite
+vertex. An interior point belongs to at most one cevian per fan and to no
+sideline. Each of the \(d\) points is therefore responsible for precisely
+one further excluded triple, and these cases exhaust concurrency.
+\end{proof}
+
+\begin{corollary}\label{cor:counts}
+For \(a(n)=\mathrm{A387471}(n)\), the angle model satisfies
+\begin{align*}
+ a(n)+b(n)&=\binom{6n}{3}-3\binom{2n+1}{3}=32n^3-18n^2+3n,\\
+ b(n)&=32n^3-18n^2-3n+5-12\,\mathbf{1}_{5\mid n}.
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+There are \(3m+3=6n\) lines and \(m+2=2n+1\) at each corner.
+Expanding the binomial difference gives
+\((36n^3-18n^2+2n)-(4n^3-n)\). The earlier concurrency theorem
+\cite{kourouzides,oeis} gives \(a(n)=6n-5+12\,\mathbf{1}_{5\mid n}\) at
+this same index. When \(5\mid n\), the twelve additional off-median
+concurrencies each collapse the three pairwise intersections of a
+different line triple to a single point. This accounts for a deficit of
+twelve relative to counting with only the median concurrencies.
+\end{proof}
+
+In particular,
+\[
+b(n)=\begin{cases}
+32n^3-18n^2-3n+5,&5\nmid n,\\
+32n^3-18n^2-3n-7,&5\mid n.
+\end{cases}
+\]
+
+\clearpage
+\section{The sixteen triangles formed by the medians}
+For \(n=1\) there are six lines. Of their \(20\) triples, the three corner
+triples and the triple through \(G\) are concurrent, leaving sixteen.
+Figure~\ref{fig:gallery} lists all sixteen by vertex set, with the labels
+from Figure~\ref{fig:median}. The six faces have equal area. The table
+describes the coverage of the larger triangles in the gallery.
+
+\begin{center}
+\begin{tabular}{@{}clr@{}}
+\toprule
+Panels & Triangles & Faces in each \\
+\midrule
+1--6   & One face incident with a midpoint and \(G\) & 1 \\
+7--9   & One original side with apex \(G\) & 2 \\
+10--15 & Either half along one of the three medians & 3 \\
+16     & The outer triangle & 6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[h!]
+  \centering
+  \MedianGallery
+  \caption{The sixteen distinct triangles. The labels specify their exact
+  vertex sets. Exact intersections of the accepted line triples reproduce
+  the displayed list, with every vertex set occurring once.}
+  \label{fig:gallery}
+\end{figure}
+
+The acknowledgement in arXiv v2 of Propp and Propp-Gubin~\cite{propp}
+credits Richard Green for finding an omission and a duplication in
+their Figure~5. The authors retained the image to illustrate the pitfalls
+of listing by eye. The count sixteen follows from their theorem, and the
+gallery above comes from a fresh enumeration.
+
+\clearpage
+\section{Representative triangles and exact coordinates}
+\begin{figure}[h!]
+  \centering
+  \ComparisonPanels
+  \caption{Two triangles at each of \(n=2,3,5\). In each row a composite
+  boundary triangle is followed by a triangle bounded by three cevians.
+  The boundary examples include a right triangle, an obtuse isosceles
+  triangle and a scalene triangle. The first interior example is
+  equilateral by rotational symmetry.}
+  \label{fig:comparison}
+\end{figure}
+
+Use homogeneous barycentric coordinates \((u,v,w)\) relative to \(A,B,C\).
+Put \(q=2n\), \(\theta=\pi/(3q)\), and measure offset \(r\theta\) from \(AB\)
+at \(A\), from \(BC\) at \(B\), and from \(CA\) at \(C\), each time into the
+triangle. If the \(r\)-th cevian from \(A\) ends at \(D_r\in BC\), the ratio
+of the areas of \(ABD_r\) and \(AD_rC\) equals \(BD_r/D_rC\) by a shared
+altitude. Using their sides at \(A\) and \(AB=AC\) gives
+\[
+ \frac{BD_r}{D_rC}
+ =\frac{\sin(r\theta)}{\sin((q-r)\theta)}=:R_r.
+\]
+On \(BC\) this is \(w/v\). The line through the foot and \(A\) thus has
+equation \(w-R_rv=0\). Cycling the vertices gives \(u-R_rw=0\) and
+\(v-R_ru=0\). The sidelines have equations \(u=0\), \(v=0\), \(w=0\).
+The cevians divide angles equally. Equal-length subdivisions would use
+\(R_r=r/(q-r)\). For instance, at \(q=4,r=1\) the angular ratio is
+\((\sqrt{3}-1)/2\), compared with \(1/3\) for equal lengths.
+
+\clearpage
+\section{Two exact enumerations}
+For computation set \(\zeta=\exp(2\pi i/(6q))\). The angular offset \(r\theta\)
+is the argument of \(\zeta^r\), so
+\[
+ R_r=\frac{\zeta^r-\zeta^{-r}}{\zeta^{q-r}-\zeta^{-(q-r)}}.
+\]
+The denominator is nonzero for \(1\le r<q\). In
+\(\mathbb{Q}[X]/(\Phi_{6q}(X))\), where \(\Phi_{6q}\) is the minimal polynomial
+of \(\zeta\), equality is equality of remainders over \(\mathbb{Q}\). Both
+methods construct the same exact supporting lines in SymPy. The first
+enumerates line triples, and the second enumerates cliques of points.
+
+\paragraph{Supporting lines.}
+Clear the denominators in the line equations. For each unordered triple
+of lines, the determinant of their three
+coefficient rows vanishes precisely when they have a common projective
+point. Every pair already has a finite intersection, so the common point
+is finite if it exists. We accept the triples with nonzero determinant.
+For each accepted triple, its three corners can be recovered by taking
+cross products of the line rows pairwise. Normalizing each point to
+\(u+v+w=1\) gives a canonical representative. The proof in Section~2
+establishes admissibility and uniqueness for every accepted triple.
+
+\paragraph{Point-incidence graph.}
+Compute and deduplicate the exact normalized intersections of all pairs
+of lines. This gives the original vertices, the feet and the interior
+intersections. For each line record every point incident with it, and
+add an undirected edge for every distinct pair of points in that record.
+All of the segment between such points is drawn. Conversely, if it is
+drawn, its line is a listed support by the finite-cover argument in
+Section~2. The graph therefore records all drawn connections, including
+those that skip intermediate intersections.
+
+A positive-area counted triangle has three noncollinear corners, each
+the intersection of two distinct side lines. They form a three-vertex
+clique by the edge characterization. Conversely, a noncollinear clique
+supplies the three drawn sides of one triangle. A collinear clique lies
+on a single listed line. To detect it, compare the supporting-line labels
+of the two edges out of one vertex. Thus the graph can count triangles without
+classifying any triple of lines or using the formula for \(a(n)\) or \(b(n)\).
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(n\) & 1 & 2 & 3 & 4 & \(5\) \\
+\(b(n)\) & 16 & 183 & 698 & 1753 & 3528 \\
+\midrule
+\(n\) & 6 & 7 & 8 & 9 & \(10\) \\
+\(b(n)\) & 6251 & 10078 & 15213 & 21848 & 30163 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The supporting-line algorithm checked the ten displayed values, including
+the first two exceptional indices. The incidence algorithm checked
+\(1\le n\le5\) independently. The regression tests compared full sets of
+canonical vertex triples at \(n=1,2,3,5\). In one benchmark with Python
+3.13.3 and SymPy 1.14.0, determinants took \(0.49\) s for \(n=5\) and
+\(6.98\) s for \(n=10\). The point graph took \(1.79\) s for \(n=5\).
+Display coordinates are rounded only at the rendering stage. Reproduction
+commands and the first thousand terms are in the repository.
+
+\paragraph{Acknowledgement.}
+ChatGPT and OpenAI Codex assisted with reconstructing and checking the
+arguments, locating sources, drafting the note, and producing the
+verification code and diagrams.
+
+\clearpage
+\section{Generating function, recurrence and growth}
+Let \(B(x)=\sum_{n\ge1}b(n)x^n\). Summing the polynomial terms by applying
+\(x\,d/dx\) to \(x/(1-x)\), and summing the indicator by a geometric series,
+gives
+\[
+ B(x)=\frac{16x+119x^2+62x^3-5x^4}{(1-x)^4}-\frac{12x^5}{1-x^5}.
+\]
+A reduced denominator is \((1-x)^3(1-x^5)\). The first summand has a
+fourth-order pole at \(1\), since its numerator there is \(192\), and the
+second summand has a simple pole there. At each of the other four fifth
+roots of unity the first summand is analytic and the second has a simple
+pole with nonzero numerator. Hence all eight pole multiplicities in the
+common denominator are necessary. Multiplying \(B(x)\) by the polynomial
+of any eventual homogeneous recurrence of order \(r\) gives a polynomial,
+so \(r\ge 8\). Expanding the denominator gives a recurrence of that order.
+\begin{align*}
+ b(n)={}&3b(n-1)-3b(n-2)+b(n-3)\\
+        &+b(n-5)-3b(n-6)+3b(n-7)-b(n-8),\qquad n\ge9.
+\end{align*}
+The cubic quasipolynomial has constant term \(-7\) on multiples of five,
+and constant term \(5\) on each other residue class, with common leading
+terms \(32n^3-18n^2-3n\). Its least quasiperiod is five. On any residue
+class for a hypothetical period, subtracting those common terms leaves
+a bounded polynomial and hence a constant. For a period indivisible by
+five, multiples of that period include infinitely many indices of both
+kinds, which contradicts constancy. The leading term yields
+\(b(n)\sim32n^3\).
+
+\section{Relation to other counts}
+Let \(c(n)\) count all triangles when the \(2n-1\) cevians from each vertex
+divide the opposite side into \(2n\) equal lengths. The line and corner
+counts agree, giving the same subtotal \(\mathrm{A130748}(2n-1)\) by its
+binomial formula. In the equal-length case \(\mathrm{A331425}(n)\) counts
+interior triple points~\cite{oeisrelated}. By Theorem~\ref{thm:line-count}
+and Corollary~\ref{cor:counts},
+\begin{align*}
+ c(n)&=\mathrm{A130748}(2n-1)-\mathrm{A331425}(n),\\
+ c(n)-b(n)&=\mathrm{A387471}(n)-\mathrm{A331425}(n).
+\end{align*}
+Each additional interior concurrence removes one triangle. For \(n=5\)
+the counts are \(c(5)=3540\) and \(b(5)=3528\). For \(n=10\) they are
+\(c(10)=30169\) and \(b(10)=30163\).
+A092098 counts elementary chambers of the equal-length arrangement.
+
+The corollary combines the general theorem of Propp and Propp-Gubin
+with the earlier trigonometric classification~\cite{kourouzides}.
+Propp and Propp-Gubin also established the median count~\cite{propp}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{propp} J. Propp and A. Propp-Gubin, Counting Triangles in Triangles,
+  \emph{The Pi Mu Epsilon Journal} \textbf{16}(1) (2025), 33--40.
+  \href{https://arxiv.org/html/2409.17117v2}{arXiv:2409.17117v2}, 25 October 2024.
+\bibitem{kourouzides} C. Kourouzides, Interior Triple Concurrencies of
+  Equal-Angle Cevians in an Equilateral Triangle: An Exact Enumeration and a
+  Proof of OEIS A387471, version 1.0, 28 November 2026.
+  \href{https://github.com/Constakour/equal-angle-cevian-concurrency/releases/download/v1.1.0/equal_angle_cevian_concurrency.pdf}{GitHub release v1.1.0 (PDF)}.
+\bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer
+  Sequences, entry \href{https://oeis.org/A387471}{A387471}.
+\bibitem{oeisrelated} OEIS Foundation Inc., entries
+  \href{https://oeis.org/A130748}{A130748},
+  \href{https://oeis.org/A331425}{A331425}, and
+  \href{https://oeis.org/A092098}{A092098}.
+\end{thebibliography}
+\endgroup
+\end{document}
