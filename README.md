@@ -1,6 +1,53 @@
 # equal-angle-cevian-concurrency
 [![tests](https://github.com/Constakour/equal-angle-cevian-concurrency/actions/workflows/tests.yml/badge.svg)](https://github.com/Constakour/equal-angle-cevian-concurrency/actions/workflows/tests.yml)
 
+## Research overview
+
+For each $n\ge1$, draw $2n-1$ internal cevians from each vertex of an
+equilateral triangle to divide each vertex angle into $2n$ equal sectors.
+Both projects use this configuration. The indicator $\mathbf{1}_{5\mid n}$
+equals 1 when 5 divides $n$ and 0 otherwise.
+
+### A387471 · Interior triple concurrences
+
+The count $a(n)$ gives the number of interior points where one cevian from
+each vertex meets. [OEIS A387471](https://oeis.org/A387471)
+
+$$
+a(n)=6n-5+12\,\mathbf{1}_{5\mid n}.
+$$
+
+- [Manuscript PDF](https://github.com/Constakour/equal-angle-cevian-concurrency/releases/download/v1.1.0/equal_angle_cevian_concurrency.pdf) · [Release v1.1.0](https://github.com/Constakour/equal-angle-cevian-concurrency/releases/tag/v1.1.0)
+- [Python counting program](dangle_equal_angle_200.py) · [Exact concurrence verifier](verification/verify_concurrencies_exact.py) · [200 terms](b387471.txt)
+
+### A403654 · Triangles of all sizes
+
+The count $b(n)$ includes every distinct positive-area triangle whose three
+sides are fully drawn, including composite triangles and the original
+equilateral triangle. The sequence is proposed for editorial review. [OEIS A403654](https://oeis.org/A403654)
+
+$$
+b(n)=32n^3-18n^2-3n+5-12\,\mathbf{1}_{5\mid n}.
+$$
+
+- [Manuscript PDF](https://github.com/Constakour/equal-angle-cevian-concurrency/releases/download/triangle-enumeration-v1.0.0/triangle_enumeration.pdf) · [Release triangle-enumeration-v1.0.0](https://github.com/Constakour/equal-angle-cevian-concurrency/releases/tag/triangle-enumeration-v1.0.0)
+- [Project README](triangle_enumeration/README.md) · [1,000 terms](triangle_enumeration/data/triangle_counts.txt)
+- [Formula generator](triangle_enumeration/count_triangles.py) · [Exact determinant verifier](triangle_enumeration/verify_triangles_exact.py) · [Exact incidence-graph verifier](triangle_enumeration/verify_triangles_incidence.py)
+
+### Relationship between the counts
+
+Each interior triple concurrence removes one candidate triangle from the
+supporting-line count. Applying the general triangle-counting theorem of
+Jim Propp and Adam Propp-Gubin gives
+
+$$
+\mathrm{A403654}(n)+\mathrm{A387471}(n)=32n^3-18n^2+3n.
+$$
+
+[Counting Triangles in Triangles](https://arxiv.org/abs/2409.17117), arXiv:2409.17117 [math.CO], 2024.
+
+## A387471 detailed documentation
+
 Let `d(m)` count the interior points of an equilateral triangle where one
 cevian from each vertex meets, with `m` internal cevians dividing each
 vertex angle into `m+1` equal sectors. The Python code computes these
